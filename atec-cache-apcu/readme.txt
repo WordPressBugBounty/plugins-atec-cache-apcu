@@ -1,12 +1,13 @@
 === atec Cache APCu ===
 Contributors: DocJoJo
 Tags: apcu, object cache, page cache, performance, persistent cache
+Stable tag: 2.3.79
+
+Requires at least: 4.9
+Tested up to: 7.1
 Requires CP: 1.7
-Tested up to: 7.0
-Requires at least:4.9
 Requires PHP: 7.4
-Tested up to PHP: 8.4.5
-Stable tag: 2.3.77
+Tested up to PHP: 8.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +112,12 @@ Advanced Page Cache is a ‘PRO’-level optimization that activates earlier tha
 6. Cache comparison (APCu, Redis, Memcached)
 
 == Changelog ==
+
+= 2.3.79 [2026.11.21] =
+* Sec Fix k1k
+
+= 2.3.78 [2026.09.25] =
+* new 50/50 style
 
 = 2.3.77 [2026.06.24] =
 * New CPANEL framework class

@@ -1,7 +1,6 @@
 <?php
 defined('ABSPATH') || exit;
 
-
 use ATEC\CPANEL;
 use ATEC\TOOLS;
 use ATEC\WPC;
@@ -9,11 +8,9 @@ use ATEC\WPC;
 return function($una)
 {
 
-
 	CPANEL::cpanel_header($una, 'APCu WP '.__('Object Cache', 'atec-cache-apcu'), ['flush' => '#trash Flush'], 'APCu');
 
 	TOOLS::div('border-g');
-
 
 		switch ($una->action)
 		{

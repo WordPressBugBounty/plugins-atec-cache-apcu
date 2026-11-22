@@ -25,6 +25,7 @@ public static function init()
 
 	foreach ($_COOKIE as $k => $v) { // phpcs:ignore
 		if (stripos($k, 'wordpress_logged_in_') === 0) return;
+		if (stripos($k, 'comment_author_') === 0 || stripos($k, 'wp-postpass_') === 0) { @header('X-Cache: SKIP/COOKIE'); return; }
 	}
 
 	// Proceed only when preflight passes
@@ -60,6 +61,8 @@ public static function headers()
 
 	global $wp_query;
 	if ($wp_query->is_404 || $wp_query->is_search || $wp_query->is_admin || self::atec_wpca_is_login_request()) { @header('X-Cache: SKIP:IS_'); return; }
+	// Sub-pages (<!--nextpage-->) and comment pages share the post's cache key, so never cache them
+	if ((int) get_query_var('page') > 1 || (int) get_query_var('cpage') > 0) { @header('X-Cache: SKIP:PAGED'); return; }
 	// Skip WP password-protected posts/pages (avoid caching password form or unlocked content)
 	$post = $wp_query->post ?? null;
 	if ($post && !empty($post->post_password)) { 	@header('X-Cache: SKIP:POST_PASSWORD'); 	return; }
@@ -152,7 +155,7 @@ public static function callback($buffer)
 		}
 	}
 	
-	if (is_null(self::$params)) self::$params = self::parse();
+	// self::$params is only an array when headers() passed every skip check
 	if (is_array(self::$params))
 	{
 		$suffix	= self::$params['suffix']??'';
@@ -235,7 +238,7 @@ public static function parse()
 		if (!empty($wp_query->is_home))
 		{
 			// Blog index like archive
-			$id = '0';
+			$id = '0|' . (int)($wp_query->query_vars['paged'] ?? 0);
 			$suffix = 'a';
 
 			if (!empty($wp_query->posts))

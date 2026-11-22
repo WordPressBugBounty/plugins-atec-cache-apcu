@@ -348,11 +348,54 @@
 .atec-g-auto-2 { grid-template-columns: auto auto; }
 .atec-g-100 { grid-template-columns: 1fr; }
 
+/* Multi-pane grids: stay multi-column while the panes still fit, wrap to rows otherwise.
+   min-content is the smallest width a pane can take without overlapping:
+   wrappable text (descriptions) shrinks, nowrap tables keep their width and force the wrap. */
+.atec-g.atec-g-50,
+.atec-g.atec-g-auto-2,
+.atec-g.atec-g-70-30,
+.atec-g.atec-g-30-70,
+.atec-g.atec-g-80-20
+{
+	display: flex; flex-wrap: wrap; align-items: start; justify-content: start;
+	width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+}
+.atec-g-50 > *,
+.atec-g-auto-2 > *,
+.atec-g-70-30 > *,
+.atec-g-30-70 > *,
+.atec-g-80-20 > *
+{
+	min-width: min(100%, min-content); max-width: 100%; box-sizing: border-box;
+}
+.atec-g-50 > *,
+.atec-g-auto-2 > * { flex: 1 1 calc(50% - 0.5rem); }
+.atec-g-70-30 > *:first-child,
+.atec-g-30-70 > *:last-child { flex: 7 1 calc(70% - 0.5rem); }
+.atec-g-70-30 > *:last-child,
+.atec-g-30-70 > *:first-child { flex: 3 1 calc(30% - 0.5rem); }
+.atec-g-80-20 > *:first-child { flex: 8 1 calc(80% - 0.5rem); }
+.atec-g-80-20 > *:last-child  { flex: 2 1 calc(20% - 0.5rem); }
+
+/* Cards fill their pane — no void beside a pane, no leftover half after a wrap. */
+.atec-g-50 > * > .atec-border-white,
+.atec-g-auto-2 > * > .atec-border-white,
+.atec-g-70-30 > * > .atec-border-white,
+.atec-g-30-70 > * > .atec-border-white,
+.atec-g-80-20 > * > .atec-border-white
+{
+	width: 100%; max-width: 100%; box-sizing: border-box;
+}
+
 .atec-push-width { display: block; width: fit-content; max-width: none; }
 
-.atec-page { padding: 20px 20px 0 0; display: grid; width: auto; max-width: 100%; box-sizing: border-box; grid-template-areas: "header" "main"; grid-template-rows: 1fr; }
+.atec-page
+{
+	padding: 20px 20px 0 0; display: grid; width: auto; max-width: 100%; box-sizing: border-box;
+	grid-template-areas: "header" "main"; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr;
+}
 .atec-header { grid-area: header; height: 65px; }
-.atec-main { grid-area: main; margin-bottom: 10px; overflow: visible; container-type: inline-size; container-name: atec-main; }
+.atec-main { grid-area: main; margin-bottom: 10px; overflow: visible; width: 100%; min-width: 0; container-type: inline-size; container-name: atec-main; }
 .atec-footer { margin: 0 20px 0 0; color: #777; display: block; }
 .atec-footer a { text-decoration: none; }
 
@@ -369,17 +412,27 @@
 
 .atec-header h3,.atec-head h3 { margin: 0; }
 .atec-head h3 { display: flex; align-items: center; width: 100%; line-height: 1; }
-.atec-head h3 .button { margin-top: 0 !important; }
+.atec-head .button:not(.button-link),
+.atec-head button:not(.button-link)
+{
+	border-color: transparent; box-shadow: none; background: transparent;
+}
+.atec-head .button:not(.button-link):hover,
+.atec-head button:not(.button-link):hover
+{
+	background: var(--bg-button-hover); border-color: transparent;
+}
 .atec-header-box { width: fit-content; margin: 0 auto; }
 .atec-header-box a { font-size: 12px; text-decoration: none; }
 
 #wpbody-content { padding-bottom: 40px; }
 #wpbody-content > .notice { z-index: 1; margin-left: 0; }
 
-/* Responsive grids: admin content width, not viewport. */
+/* Responsive grids: admin content width, not viewport.
+   Flex multi-pane grids wrap on content; these remain fallbacks for track-based grids. */
 
 @container atec-main (max-width:1300px) {
-	.atec-g-50,.atec-g-70-30,.atec-g-30-70,.atec-g-auto-2 { grid-template-columns: 1fr; }
+	.atec-g-70-30,.atec-g-30-70,.atec-g-auto-2 { grid-template-columns: 1fr; }
 }
 
 @container atec-main (max-width:720px) {
@@ -398,9 +451,9 @@
 	.atec-g { margin-bottom: 5px; }
 	.atec-g-14 { grid-template-columns: repeat(5,1fr); }
 	.atec-g-25 { grid-template-columns: repeat(2,1fr); }
-	.atec-g-50,.atec-g-70-30,.atec-g-30-70,.atec-g-auto-2 { grid-template-columns: 1fr; }
+	.atec-g-70-30,.atec-g-30-70,.atec-g-auto-2 { grid-template-columns: 1fr; }
 	.atec-head { margin-bottom: 10px; }
-	.atec-table { width: fit-content; max-width: 100% !important; table-layout: auto; }
+	.atec-table { width: content-box; max-width: 100% !important; table-layout: auto; }
 	.atec-table td { word-break: break-word; }
 }
 
@@ -414,6 +467,7 @@
 @media only screen and (max-width:782px) {
 	.atec-g-14 { grid-template-columns: repeat(3,1fr); }
 	.atec-g-25,.atec-g-30-70,.atec-g-70-30 { grid-template-columns: 1fr; }
+	.atec-g-80-20 { grid-template-columns: 1fr; }
 	.atec-g-80-20 { grid-template-columns: 1fr; }
 	.atec-page { padding: 10px 10px 0 0; }
 	.atec-head { padding: 2px 4px; }
@@ -501,7 +555,7 @@ button.atec-help-toggle.atec-warning:hover,.atec-help-popover-wrap .atec-help-to
 
 .atec-box-info 
 {
-	background: var(--bg-w85); font-size: .9em; line-height: 1.1em; padding: 5px;
+	background: var(--bg-w85); font-size: .9em; line-height: 1.5em; padding: 5px;
 	border: var(--border-lightgrey);
 }
 

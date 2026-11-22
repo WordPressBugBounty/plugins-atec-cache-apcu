@@ -1,7 +1,6 @@
 <?php
 defined('ABSPATH') || exit;
 
-
 use ATEC\TOOLS;
 use ATEC\WPC;
 

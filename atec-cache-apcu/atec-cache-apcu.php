@@ -3,19 +3,20 @@
 * Plugin Name:  atec Cache APCu
 * Plugin URI: https://atecplugins.com/
 * Description: Super fast APCu-Object-Cache and the only APCu based page-cache plugin available.
-* Version: 2.3.77
+* Version: 2.3.79
 * Requires at least: 4.9
-* Tested up to: 7.0
-* Tested up to PHP: 8.4.12
-* Requires PHP: 7.4
+* Tested up to: 7.1
 * Requires CP: 1.7
-* Premium URI: https://atecplugins.com
+* Requires PHP: 7.4
+* Tested up to PHP: 8.5
+* Premium URI:  https://atecplugins.com
 * Author: Chris Ahrweiler ℅ atecplugins.com
 * Author URI: https://atec-systems.com/
 * License: GPL2
 * License URI:  https://www.gnu.org/licenses/gpl-2.0.html
 * Text Domain:  atec-cache-apcu
 */
+
 namespace ATEC;
 
 defined('ABSPATH') || exit;
@@ -25,7 +26,7 @@ use ATEC\INIT;
 use ATEC\WPC;
 use ATEC\WPCA;
 
-INIT::set_version('wpca', '2.3.77');
+INIT::set_version('wpca', '2.3.79');
 if (INIT::is_real_admin())
 {
 	INIT::register_activation_deactivation_hook(__FILE__, 1, 1, 'wpca');

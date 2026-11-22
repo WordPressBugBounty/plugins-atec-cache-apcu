@@ -1,7 +1,6 @@
 <?php
 defined('ABSPATH') || exit;
 
-
 use ATEC\INIT;
 use ATEC\CPANEL;
 use ATEC\TOOLS;
@@ -14,12 +13,9 @@ return function($una)
 	$is_zlib_enabled = INIT::bool(ini_get('zlib.output_compression'));
 	$arr = ['Zlib' => $is_zlib_enabled, 'PC 🧂' => $salt];
 
-
-
 	CPANEL::cpanel_header($una, __('Cached pages and posts', 'atec-cache-apcu'), [], '', $arr);
 
 	TOOLS::div('border-g');
-
 
 	switch ($una->action)
 		{

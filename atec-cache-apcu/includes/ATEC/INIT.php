@@ -12,8 +12,8 @@ defined('ABSPATH') || exit;
 // ===== Static Toolbox Class =====
 final class INIT {
 
-static $require_install = [ 'wpc', 'wpca', 'wpcm', 'wpcr', 'wpds', 'wpf', 'wpfm', 'wpht', 'wpmcl', 'wppp', 'wprbt', 'wps', 'wpwp' ];
-static $skip_load_check = [ 'wp4t', 'wpau', 'wpav', 'wpbl', 'wpcom', 'wpcro', 'wpds', 'wphc', 'wpht', 'wpdpp', 'wpl', 'wpll', 'wplu', 'wpmcl', 'wpmin', 'wpocb', 'wppo', 'wppp', 'wps', 'wpur', 'wprbt', 'wpsi', 'wpsr', 'wpsmc', 'wpsv', 'wpta', 'wpu', 'wpwf' ];
+static $require_install = [ 'wpc', 'wpca', 'wpcm', 'wpcr', 'wpds', 'wpf', 'wpfm', 'wpht', 'wpil', 'wpmcl', 'wppp', 'wprbt', 'wps', 'wpwp' ];
+static $skip_load_check = [ 'wp4t', 'wpau', 'wpav', 'wpbl', 'wpcom', 'wpcro', 'wpds', 'wphc', 'wpht', 'wpil', 'wpdpp', 'wpl', 'wpll', 'wplu', 'wpmcl', 'wpmin', 'wpocb', 'wppo', 'wppp', 'wps', 'wpur', 'wprbt', 'wpsi', 'wpsr', 'wpsmc', 'wpsv', 'wpta', 'wpu', 'wpwf', 'wpwi' ];
 static $admin_styles_loaded = false;
 static $allowed_admin_tags = 
 	[	
@@ -444,6 +444,9 @@ public static function delete_settings($slug): void
 public static function set_version($slug, $version)
 { wp_cache_set("atec_{$slug}_version", $version, 'atec_np'); }
 
+public static function get_version($slug)
+{ wp_cache_get("atec_{$slug}_version", 'atec_np'); }
+
 // PLUGINS
 
 public static function plugin_fixed_name($p) 
@@ -519,6 +522,7 @@ public static function current_user_can($role): bool
 				'editor'	=> current_user_can('edit_posts') || current_user_can('edit_pages'),
 				'user'	=> current_user_can('edit_user'),
 				'theme'	=> current_user_can('edit_theme_options'),
+				'update_plugins'	=> current_user_can('update_plugins'),
 			];
 	}
 
@@ -545,7 +549,7 @@ public static function menu($dir, $slug, $title, $css=[], $js=[]): bool
 	
 	static $style_loaded = null;
 	static $atec_group_active = null;
-	static $single_slug = ['wpmc'];
+	static $single_slug = ['wpbd', 'wpmc'];
 
 	$single = in_array($slug, $single_slug);
 	$menu_slug = 'atec_'.$slug;

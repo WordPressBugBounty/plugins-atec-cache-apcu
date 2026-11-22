@@ -42,12 +42,14 @@ return function($una)
 					TOOLS::div($type==='APCu'?-1:0);
 				}
 	
-				if (defined('ATEC_OC_KEY_SALT'))
+				if (defined('ATEC_OC_KEY_SALT') && defined('ATEC_OC_ACTIVE_APCU'))
 				{
 					$stats = apcu_fetch(ATEC_OC_KEY_SALT.':atec:atec_wpca_oc_stats');
 					if (!empty($stats)) TOOLS::lazy_require(__DIR__, 'atec-wpca-ocache-stats.php', $una, $stats);
 				}
+				
+		TOOLS::div(-1);
 	
-	TOOLS::div(-3);
+	TOOLS::div(-1);
 
 };

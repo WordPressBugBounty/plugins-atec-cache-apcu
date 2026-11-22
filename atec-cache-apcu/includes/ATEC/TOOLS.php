@@ -39,7 +39,7 @@ public static function progress_percent($id, $percent = null)
 	{
 		echo
 		'<div class="atec-border atec-percent-block" style="width:260px; background:rgb(250, 250, 250);">',
-			'<div class="atec-dilb atec-fs-12">Progress</div><div class="atec-dilb atec-float-right atec-fs-12">100%</div><br>',
+			'<div class="atec-dilb atec-fs-12">Progress</div><div class="atec-dilb atec-float-right atec-fs-12" id="atec_progress_label_', esc_attr($id), '">0%</div><br>',
 			'<div class="atec-percent-div" style="width:250px; background: rgb(235, 235, 235);">',
 				'<span id="atec_progress_percent_', esc_attr($id), '" style="display:inline-block;height:12px;width:0;background-color:lightgreen;"></span>',
 			'</div>',
@@ -53,7 +53,7 @@ public static function progress_percent($id, $percent = null)
 		// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript
 		printf(
 			'<script>%s</script>',
-			"jQuery('#atec_progress_percent_" . esc_js($id) . "').css('width','" . esc_js($percent) . "%');jQuery(document.currentScript).remove();"
+			"jQuery('#atec_progress_percent_" . esc_js($id) . "').css('width','" . esc_js($percent) . "%');jQuery('#atec_progress_label_" . esc_js($id) . "').text('" . esc_js($percent) . "%');jQuery(document.currentScript).remove();"
 		);
 		self::flush();
 	}
@@ -291,7 +291,7 @@ public static function ob_end_clean(): void
 
 // DASH AREA START
 
-private static $dashArr = ['admin-comments', 'admin-generic', 'admin-home', 'admin-plugins', 'admin-settings', 'admin-site', 'admin-tools', 'analytics', 'archive', 'awards', 'backup', 'businessman', 'clipboard', 'code-standards', 'controls-play', 'cover-image', 'database', 'database-add', 'edit', 'editor-code', 'editor-removeformatting', 'editor-table', 'feedback', 'format-gallery', 'forms', 'groups', 'hourglass', 'info', 'insert', 'list-view', 'performance', 'trash', 'translation', 'sos', 'update','email'];
+private static $dashArr = ['admin-appearance', 'admin-comments', 'admin-generic', 'admin-home', 'admin-plugins', 'admin-settings', 'admin-site', 'admin-tools', 'analytics', 'archive', 'awards', 'backup', 'businessman', 'clipboard', 'code-standards', 'controls-play', 'cover-image', 'database', 'database-add', 'edit', 'editor-code', 'editor-removeformatting', 'editor-table', 'feedback', 'format-gallery', 'forms', 'groups', 'hourglass', 'info', 'insert', 'list-view', 'performance', 'trash', 'translation', 'sos', 'update','email'];
 
 public static function dash_class($icon, $class = ''): string
 { return 'dashicons dashicons-' . $icon . ($class !== '' ? ' '.$class : ''); }
@@ -555,7 +555,7 @@ public static function div($arg, $str='', $class=''): void
 	{
 		if (str_starts_with($arg,'g'))	// Grid
 		{
-			echo '<div class="atec-g atec-', esc_attr($arg), '">';
+			echo '<div class="atec-g atec-', esc_attr($arg), esc_attr($class ? ' '.$class : ''), '">';
 				echo '<div>';
 		}
 	
@@ -1038,7 +1038,7 @@ public static function clean_request( $key, $nonce = '', $type = 'text' )
 
 public static function load_atec_style($dir, $styles = [])
 {
-	static $versions = ['style' => '1.0.20', 'check' => '1.0.3'];
+	static $versions = ['style' => '1.0.36', 'check' => '1.0.3'];
 	foreach($styles as $style) 	
 	{
 		$version = $versions[$style] ?? '1.0.1';

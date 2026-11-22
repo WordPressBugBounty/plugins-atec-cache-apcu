@@ -2,7 +2,6 @@
 namespace ATEC_WPCA;
 defined('ABSPATH') || exit;
 
-
 use ATEC\CPANEL;
 use ATEC\TOOLS;
 
@@ -88,7 +87,6 @@ public static function init($una)
 
 		self::debug_alloptions_integrity_check();
 		TOOLS::clear();
-
 
 	CPANEL::cpanel_header($una, 'Local WP '.__('Object Cache', 'atec-cache-apcu').' vs. APCu '.__('Object Cache', 'atec-cache-apcu'));
 

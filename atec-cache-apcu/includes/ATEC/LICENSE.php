@@ -15,8 +15,8 @@ final class LICENSE
 		'<div class="atec-db atec-mt-10">
 			🎁 ';
 
-			if ($slug=== 'wpmc') echo '<strong>Six storage options</strong>';
-			else echo '<strong>Including over 60+ valuable plugins</strong>';
+			if ($slug=== 'wpmc') echo '<strong>Five storage options</strong>';
+			else echo '<strong>Including over 70+ valuable plugins</strong>';
 
 			echo
 			'<br class="atec-mb-10">
