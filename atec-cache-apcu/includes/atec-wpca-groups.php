@@ -71,7 +71,7 @@ return function($una)
 
 		TOOLS::clear();
 
-		TOOLS::little_block(__('Other persistent', 'atec-cache-apcu').' '.__('Items', 'atec-cache-apcu'));
+		TOOLS::little_block(__('Other persistent items', 'atec-cache-apcu'));
 		TOOLS::table_header([
 			'#',
 			__('Key', 'atec-cache-apcu'),

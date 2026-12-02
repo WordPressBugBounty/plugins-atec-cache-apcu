@@ -24,6 +24,7 @@ return function($una, $license_ok)
 
 	$o_cache = WPCA::settings('o_cache');
 	$p_cache = WPCA::settings('p_cache');
+	$multilang = WPCA::multilang_plugin();
 
 	if ($o_cache!==defined('ATEC_OC_ACTIVE_APCU'))
 	{
@@ -67,9 +68,8 @@ return function($una, $license_ok)
 						
 							TOOLS::help(__('Object Cache', 'atec-cache-apcu'),
 								__('The object cache is the main feature of the plugin and will speed up your site', 'atec-cache-apcu').'.');
-							// NEEDS translation
 							TOOLS::help(__('‘PRO’ AOC Mode (Advanced Object Cache)', 'atec-cache-apcu'),
-								__('Improves performance by optimizing autoloaded options and internal caching behavior. Recommended for high-traffic sites.', 'atec-cache-apcu').'.');
+								__('Improves performance by optimizing autoloaded options and internal caching behavior. Recommended for high-traffic sites.', 'atec-cache-apcu'));
 							TOOLS::help(
 								__('APCu Compatibility Check', 'atec-cache-apcu'),
 								__('Runs a short test to see if APCu object caching is safe on this server (checks for multiple PHP workers and shared APCu memory). You can disable this after testing.', 'atec-cache-apcu')
@@ -85,7 +85,7 @@ return function($una, $license_ok)
 	
 				if (!$license_ok) 
 				{
-					TOOLS::pro_feature($una, ' - '.__('this will enable the advanced', 'atec-cache-apcu').' '.__('object cache', 'atec-cache-apcu'), true);
+					TOOLS::pro_feature($una, ' - '.__('this will enable the advanced object cache', 'atec-cache-apcu'), true);
 					echo '<br class="atec-mb-20">';
 				}
 
@@ -109,9 +109,19 @@ return function($una, $license_ok)
 								<tbody>
 									<tr>
 										<th scope="row">', esc_html__('Page Cache', 'atec-cache-apcu'), '</th>
-										<td>'; CHECK::checkbox(['opt-name' => $option_key, 'name' => 'p_cache', 'value' => $p_cache]); echo '</td>
+										<td>';
+										if ($multilang !== '') echo '<div class="atec-ckbx"><label class="switch" style="opacity:.5; cursor:not-allowed;"><input type="checkbox" disabled/><div class="slider round"></div></label></div>';
+										else CHECK::checkbox(['opt-name' => $option_key, 'name' => 'p_cache', 'value' => $p_cache]);
+										echo '</td>
 									</tr>';
 							TOOLS::table_footer();
+
+							if ($multilang !== '')
+								TOOLS::msg('warning',
+									/* translators: %s: name of the multilingual plugin, e.g. TranslatePress */
+									sprintf(esc_html__('The page cache is not compatible with multilingual plugins (%s detected).', 'atec-cache-apcu'), esc_html($multilang)).'<br>'.
+									esc_html__('It stores one copy per post, so all languages would share the same cache entry.', 'atec-cache-apcu').'<br>'.
+									esc_html__('Please try the ‘Mega-Cache’-Plugin for multilingual sites', 'atec-cache-apcu'), true);
 	
 							if ($p_cache)
 							{
@@ -128,7 +138,7 @@ return function($una, $license_ok)
 	
 						TOOLS::div(-1);
 						echo '<div class="atec-wpca-status-spacer" aria-hidden="true"></div>';
-						TOOLS::submit_button('#editor-break '.__('Save', 'atec-cache-apcu'));
+						TOOLS::submit_button('#editor-break '.__('Save', 'atec-cache-apcu'), false, $multilang !== '');
 	
 						TOOLS::div('row', '', 'atec-wpca-col-footer atec-mt-10');
 						
@@ -136,7 +146,6 @@ return function($una, $license_ok)
 								__('The page cache is an additional feature of this plugin', 'atec-cache-apcu').'. '.
 								__('It will give your page an additonal boost, by delivering pages from APCu cache', 'atec-cache-apcu').'. '.
 								__('The page cache saves pages, posts and categories – no product/shop pages (WooCommerce)', 'atec-cache-apcu').'.');
-							// NEEDS translation
 							TOOLS::help(__('‘PRO’ APC Mode (Advanced Page Cache)', 'atec-cache-apcu'),
 								__('Serves full page HTML earlier than standard caching for maximum performance', 'atec-cache-apcu').'.');
 							TOOLS::help(__('Multiple PC plugins', 'atec-cache-apcu'),
@@ -155,7 +164,7 @@ return function($una, $license_ok)
 
 				if (!$license_ok) 
 				{
-					TOOLS::pro_feature($una, ' - '.__('this will enable the advanced', 'atec-cache-apcu').' '.__('page cache', 'atec-cache-apcu').' '.__(' and remove the footer attribution', 'atec-cache-apcu'), true);
+					TOOLS::pro_feature($una, ' - '.__('this will enable the advanced page cache and remove the footer attribution', 'atec-cache-apcu'), true);
 					echo '<br class="atec-mb-20">';
 				}
 

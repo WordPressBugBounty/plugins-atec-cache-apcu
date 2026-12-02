@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: atec-cache-apcu\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/atec-cache-apcu\n"
+"POT-Creation-Date: 2026-12-01T01:26:12+00:00\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: POEditor.com\n"
+"X-Domain: atec_\n"
+
+#. Plugin Name of the plugin
+#: atec-cache-apcu.php
+msgid "atec Cache APCu"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: atec-cache-apcu.php
+msgid "https://atecplugins.com/"
+msgstr ""
+
+#. Description of the plugin
+#: atec-cache-apcu.php
+msgid "Super fast APCu-Object-Cache and the only APCu based page-cache plugin available."
+msgstr "Сверхбыстрый объектный кэш APCu и единственный плагин кэширования страниц на основе APCu."
+
+#. Author of the plugin
+#: atec-cache-apcu.php
+msgid "Chris Ahrweiler ℅ atecplugins.com"
+msgstr ""
+
+#. Author URI of the plugin
+#: atec-cache-apcu.php
+msgid "https://atec-systems.com/"
+msgstr ""
+
+#: includes/atec-APCu-help.php:9 includes/atec-APCu-help.php:10
+msgid "Recommended settings"
+msgstr "Рекомендуемые настройки"
+
+#: includes/atec-APCu-info.php:14 includes/atec-WPC-info.php:26
+msgid "is writeable"
+msgstr "можно записывать"
+
+#: includes/atec-APCu-info.php:14
+msgid "Writing to cache failed"
+msgstr "Не удалось записать в кэш"
+
+#: includes/atec-APCu-info.php:39
+msgid "Version"
+msgstr "Версия"
+
+#: includes/atec-APCu-info.php:40 includes/atec-wpca-groups.php:38
+#: includes/atec-wpca-pcache-stats.php:44
+msgid "Type"
+msgstr "Тип"
+
+#: includes/atec-APCu-info.php:44
+msgid "Memory"
+msgstr "Память"
+
+#: includes/atec-APCu-info.php:45
+msgid "Used"
+msgstr "Использовано"
+
+#: includes/atec-APCu-info.php:46 includes/atec-WPC-info.php:57
+msgid "Items"
+msgstr "Объекты"
+
+#: includes/atec-APCu-info.php:48 includes/atec-WPC-info.php:38
+#: includes/atec-WPC-info.php:58 includes/atec-wpca-groups.php:37
+#: includes/atec-wpca-groups.php:78 includes/atec-wpca-groups.php:112
+#: includes/atec-wpca-pcache-stats.php:48
+msgid "Hits"
+msgstr "Хиты"
+
+#: includes/atec-APCu-info.php:49 includes/atec-WPC-info.php:39
+#: includes/atec-WPC-info.php:59
+msgid "Misses"
+msgstr "Промахи"
+
+#: includes/atec-APCu-info.php:56
+msgid "APCu usage is beyond 90%. Please consider increasing ‘apc.shm_size’ option"
+msgstr "Использование APCu превышает 90 %. Рекомендуется увеличить параметр ‘apc.shm_size’"
+
+#: includes/atec-APCu-info.php:57
+msgid "Shared memory info is not available"
+msgstr "Информация о разделяемой памяти недоступна"
+
+#: includes/atec-APCu-info.php:60
+msgid "Not in use"
+msgstr "Не используется"
+
+#: includes/atec-APCu-info.php:68
+msgid "cache data could NOT be retrieved"
+msgstr "НЕ удалось получить данные кэша"
+
+#: includes/atec-WPC-info.php:26 includes/atec-WPC-info.php:75
+#: includes/atec-WPC-info.php:80
+msgid "object cache"
+msgstr "кэш объектов"
+
+#: includes/atec-WPC-info.php:26
+msgid "Writing to WP object cache failed"
+msgstr "Не удалось записать в кэш объектов WP"
+
+#: includes/atec-WPC-info.php:41
+msgid "Sets"
+msgstr "Записи"
+
+#: includes/atec-WPC-info.php:69
+msgid "cache"
+msgstr "кэш"
+
+#: includes/atec-WPC-info.php:69 includes/atec-wpca-settings.php:50
+#: includes/atec-wpca-settings.php:102
+msgid "is active"
+msgstr "активен"
+
+#: includes/atec-WPC-info.php:75
+msgid "is persistent"
+msgstr "постоянный"
+
+#: includes/atec-WPC-info.php:80
+msgid "explained"
+msgstr "объяснение"
+
+#: includes/atec-WPC-info.php:81
+msgid "The WP object cache boosts performance by storing keys that might be used by multiple scripts while handling a page request."
+msgstr "Кэш объектов WP повышает производительность за счет хранения ключей, которые могут использоваться несколькими скриптами при обработке запроса страницы."
+
+#: includes/atec-WPC-info.php:82
+msgid "Nonetheless, this cache is solely valid for the current request, unless a persistent object cache, such as APCu, is installed"
+msgstr "Тем не менее, этот кэш действителен только для текущего запроса, если не установлен постоянный объектный кэш, такой как APCu"
+
+#: includes/atec-wpca-cpanel.php:11 includes/atec-wpca-groups.php:11
+#: includes/atec-wpca-groups.php:70 includes/atec-wpca-register-settings.php:65
+#: includes/atec-wpca-settings.php:50 includes/atec-wpca-settings.php:69
+#: includes/ATEC/WPC.php:73
+msgid "Object Cache"
+msgstr "Кэш объектов"
+
+#: includes/atec-wpca-cpanel.php:24 includes/ATEC/WPC.php:131
+#: includes/ATEC/WPC.php:236
+msgid "Flushing"
+msgstr "Очистка"
+
+#: includes/atec-wpca-cpanel.php:24 includes/ATEC/WPC.php:236
+msgid "succeeded"
+msgstr "выполнена успешно"
+
+#: includes/atec-wpca-groups.php:35
+msgid "Group"
+msgstr "Группа"
+
+#: includes/atec-wpca-groups.php:36 includes/atec-wpca-groups.php:77
+#: includes/atec-wpca-groups.php:111 includes/atec-wpca-pcache-stats.php:45
+#: includes/atec-wpca-wpc-groups.php:100 includes/atec-wpca-wpc-groups.php:150
+msgid "Key"
+msgstr "Ключ"
+
+#: includes/atec-wpca-groups.php:39 includes/atec-wpca-groups.php:79
+#: includes/atec-wpca-groups.php:113 includes/atec-wpca-pcache-stats.php:49
+msgid "Size"
+msgstr "Размер"
+
+#: includes/atec-wpca-groups.php:40 includes/atec-wpca-groups.php:80
+#: includes/atec-wpca-wpc-groups.php:100 includes/atec-wpca-wpc-groups.php:150
+msgid "Value"
+msgstr "Значение"
+
+#: includes/atec-wpca-groups.php:70
+msgid "is empty"
+msgstr "пуст"
+
+#: includes/atec-wpca-groups.php:74
+msgid "Other persistent items"
+msgstr "Другие постоянные объекты"
+
+#: includes/atec-wpca-groups.php:108 includes/atec-wpca-settings.php:102
+#: includes/atec-wpca-settings.php:112 includes/atec-wpca-settings.php:147
+#: includes/ATEC/WPC.php:81
+msgid "Page Cache"
+msgstr "Кэш страницы"
+
+#: includes/atec-wpca-install.php:11
+msgid "The APCu extension is not enabled but it is required for this plugin to work"
+msgstr "Расширение APCu не включено, но оно необходимо для работы этого плагина"
+
+#: includes/atec-wpca-install.php:14
+msgid "APCu was disabled, but ‘object-cache.php’ is installed – please deactivate this plugin until APCu is re-enabled"
+msgstr "APCu отключён, но ‘object-cache.php’ установлен – пожалуйста, деактивируйте этот плагин, пока APCu не будет снова включён"
+
+#: includes/atec-wpca-ocache-stats.php:16
+msgid "Reset statistics"
+msgstr "Сбросить статистику"
+
+#: includes/atec-wpca-pcache-stats.php:16
+msgid "Cached pages and posts"
+msgstr "Кэшированные страницы и сообщения"
+
+#: includes/atec-wpca-pcache-stats.php:46
+msgid "Page"
+msgstr "Страница"
+
+#: includes/atec-wpca-pcache-stats.php:47
+msgid "RSS"
+msgstr "RSS"
+
+#: includes/atec-wpca-pcache-stats.php:50
+msgid "Title"
+msgstr "Заголовок"
+
+#: includes/atec-wpca-pcache-stats.php:51
+msgid "Link"
+msgstr "Ссылка"
+
+#: includes/atec-wpca-pcache-stats.php:110
+msgid "Empty page cache"
+msgstr "Очистить кэш страниц"
+
+#: includes/atec-wpca-pcache-stats.php:111
+msgid "No page cache data available"
+msgstr "Данные кэша страниц отсутствуют"
+
+#: includes/atec-wpca-register-settings.php:70
+#: includes/atec-wpca-settings.php:131
+msgid "Options"
+msgstr "Параметры"
+
+#: includes/atec-wpca-register-settings.php:71
+msgid "Admin bar ‘OC Flush’ icon"
+msgstr "Иконка ‘OC Flush’ в панели администратора"
+
+#: includes/atec-wpca-register-settings.php:72
+msgid "Simple OC statistics"
+msgstr "Простая статистика OC"
+
+#: includes/atec-wpca-register-settings.php:73
+msgid "Allow APCu Compatibility Check"
+msgstr "Разрешить проверку совместимости APCu"
+
+#: includes/atec-wpca-rest-client.php:11
+msgid "Test Results"
+msgstr "Результаты теста"
+
+#: includes/atec-wpca-rest-client.php:17
+msgid "Quick test"
+msgstr "Быстрый тест"
+
+#: includes/atec-wpca-rest-client.php:18
+msgid "Overlap test"
+msgstr "Тест перекрытия"
+
+#: includes/atec-wpca-settings.php:35 includes/atec-wpca-settings.php:43
+#: includes/atec-wpca-settings.php:95
+msgid "Settings"
+msgstr "Настройки"
+
+#: includes/atec-wpca-settings.php:50 includes/atec-wpca-settings.php:102
+msgid "is inactive"
+msgstr "неактивен"
+
+#: includes/atec-wpca-settings.php:65 includes/atec-wpca-settings.php:143
+msgid "Save"
+msgstr "Сохранить"
+
+#: includes/atec-wpca-settings.php:70
+msgid "The object cache is the main feature of the plugin and will speed up your site"
+msgstr "Кэширование объектов — главная функция плагина, которая ускорит работу вашего сайта."
+
+#: includes/atec-wpca-settings.php:72
+msgid "‘PRO’ AOC Mode (Advanced Object Cache)"
+msgstr "Режим ‘PRO’ AOC (Advanced Object Cache)"
+
+#: includes/atec-wpca-settings.php:73
+msgid "Improves performance by optimizing autoloaded options and internal caching behavior. Recommended for high-traffic sites."
+msgstr "Повышает производительность за счёт оптимизации автозагружаемых опций и внутреннего кэширования. Рекомендуется для сайтов с высокой нагрузкой."
+
+#: includes/atec-wpca-settings.php:75
+msgid "APCu Compatibility Check"
+msgstr "Проверка совместимости APCu"
+
+#: includes/atec-wpca-settings.php:76
+msgid "Runs a short test to see if APCu object caching is safe on this server (checks for multiple PHP workers and shared APCu memory). You can disable this after testing."
+msgstr "Запускает короткий тест, чтобы проверить, безопасно ли объектное кэширование APCu на этом сервере (проверяет наличие нескольких PHP-воркеров и общей памяти APCu). После проверки его можно отключить."
+
+#: includes/atec-wpca-settings.php:81 includes/atec-wpca-settings.php:160
+#: includes/ATEC/WPC.php:183
+msgid "extension is NOT installed/enabled"
+msgstr "расширение НЕ установлено/не включено"
+
+#: includes/atec-wpca-settings.php:89
+msgid "this will enable the advanced object cache"
+msgstr "это включит расширенный кэш объектов"
+
+#. translators: %s: name of the multilingual plugin, e.g. TranslatePress
+#: includes/atec-wpca-settings.php:124
+msgid "The page cache is not compatible with multilingual plugins (%s detected)."
+msgstr "Кэш страниц несовместим с многоязычными плагинами (обнаружен %s)."
+
+#: includes/atec-wpca-settings.php:125
+msgid "It stores one copy per post, so all languages would share the same cache entry."
+msgstr "Он хранит одну копию на запись, поэтому все языки использовали бы одну и ту же запись кэша."
+
+#: includes/atec-wpca-settings.php:126
+msgid "Please try the ‘Mega-Cache’-Plugin for multilingual sites"
+msgstr "Для многоязычных сайтов попробуйте плагин ‘Mega-Cache’"
+
+#: includes/atec-wpca-settings.php:135
+msgid "Admin bar ‘PC Flush’ icon"
+msgstr "Иконка ‘PC Flush’ в панели администратора"
+
+#: includes/atec-wpca-settings.php:148
+msgid "The page cache is an additional feature of this plugin"
+msgstr "Кэширование страниц — дополнительная функция этого плагина."
+
+#: includes/atec-wpca-settings.php:149
+msgid "It will give your page an additonal boost, by delivering pages from APCu cache"
+msgstr "Это даст вашей странице дополнительный импульс, доставляя страницы из кэша APCu."
+
+#: includes/atec-wpca-settings.php:150
+msgid "The page cache saves pages, posts and categories – no product/shop pages (WooCommerce)"
+msgstr "Кэш страницы сохраняет страницы, записи и категории – страницы товаров/магазинов не сохраняются (WooCommerce)"
+
+#: includes/atec-wpca-settings.php:152
+msgid "‘PRO’ APC Mode (Advanced Page Cache)"
+msgstr "Режим ‘PRO’ APC (Advanced Page Cache)"
+
+#: includes/atec-wpca-settings.php:153
+msgid "Serves full page HTML earlier than standard caching for maximum performance"
+msgstr "Отдаёт полный HTML страницы раньше стандартного кэширования для максимальной производительности"
+
+#: includes/atec-wpca-settings.php:154
+msgid "Multiple PC plugins"
+msgstr "Несколько плагинов кэширования страниц"
+
+#: includes/atec-wpca-settings.php:155
+msgid "Do not use multiple page cache plugins simultaneously"
+msgstr "Не используйте несколько плагинов кэширования страниц одновременно"
+
+#: includes/atec-wpca-settings.php:156
+msgid "The page cache is not designed to support multisites"
+msgstr "Кэш страницы не предназначен для поддержки мультисайтов."
+
+#: includes/atec-wpca-settings.php:156
+msgid "Please try the ‘Mega-Cache’-Plugin for multisites"
+msgstr "Для мультисайтов попробуйте плагин ‘Mega-Cache’"
+
+#: includes/atec-wpca-settings.php:170
+msgid "this will enable the advanced page cache and remove the footer attribution"
+msgstr "это включит расширенный кэш страниц и удалит упоминание в подвале"
+
+#: includes/atec-wpca-wpc-groups.php:91
+msgid "Local WP Object Cache vs. APCu Object Cache"
+msgstr "Локальный кэш объектов WP и кэш объектов APCu"
+
+#: includes/atec-wpca-wpc-groups.php:158
+msgid "WP APCu Cache is empty"
+msgstr "Кэш WP APCu пуст"
+
+#: includes/ATEC/WPC.php:100
+msgid "Hitrate"
+msgstr "Процент попаданий"
+
+#: includes/ATEC/WPC.php:119
+msgid "Usage"
+msgstr "Использование"
+
+#: includes/ATEC/WPC.php:157
+msgid "Empty cache"
+msgstr "Очистить кэш"
+
+#: includes/ATEC/WPC.php:160
+msgid "Site"
+msgstr "Сайт"
+
+#: includes/ATEC/WPC.php:160
+msgid "All"
+msgstr "Все"
+
+#: includes/ATEC/WPC.php:182
+msgid "is NOT enabled"
+msgstr "НЕ включено"
+
+#: includes/ATEC/WPC.php:236
+msgid "failed"
+msgstr "не удалась"

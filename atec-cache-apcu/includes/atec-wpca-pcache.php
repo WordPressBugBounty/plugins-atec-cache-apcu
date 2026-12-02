@@ -14,6 +14,16 @@ private static function atec_wpca_is_login_request() {
 	return false !== stripos(wp_login_url(), $_SERVER['SCRIPT_NAME']);
 }
 
+private static function has_endpoint(): bool
+{
+	global $wp, $wp_rewrite;
+	if (empty($wp->query_vars) || empty($wp_rewrite->endpoints)) return false;
+	foreach ($wp_rewrite->endpoints as $ep) {
+		if (isset($ep[2]) && isset($wp->query_vars[$ep[2]])) return true;
+	}
+	return false;
+}
+
 public static function init()
 {
 	define('ATEC_PC_ACTIVE_APCU', true);
@@ -63,6 +73,8 @@ public static function headers()
 	if ($wp_query->is_404 || $wp_query->is_search || $wp_query->is_admin || self::atec_wpca_is_login_request()) { @header('X-Cache: SKIP:IS_'); return; }
 	// Sub-pages (<!--nextpage-->) and comment pages share the post's cache key, so never cache them
 	if ((int) get_query_var('page') > 1 || (int) get_query_var('cpage') > 0) { @header('X-Cache: SKIP:PAGED'); return; }
+	// oEmbed views, trackbacks and rewrite endpoints (e.g. /amp/) also share the key
+	if (is_embed() || is_trackback() || self::has_endpoint()) { @header('X-Cache: SKIP:ENDPOINT'); return; }
 	// Skip WP password-protected posts/pages (avoid caching password form or unlocked content)
 	$post = $wp_query->post ?? null;
 	if ($post && !empty($post->post_password)) { 	@header('X-Cache: SKIP:POST_PASSWORD'); 	return; }
@@ -138,6 +150,7 @@ public static function callback($buffer)
 	if (defined('DONOTCACHEPAGE') && DONOTCACHEPAGE) return $buffer;
 		
 	if (self::$pcache_hit) return $buffer;
+	if (http_response_code() !== 200) return $buffer;
 		
 	$headers = headers_list();
 	if (is_array($headers))

@@ -3,9 +3,9 @@
 * Plugin Name:  atec Cache APCu
 * Plugin URI: https://atecplugins.com/
 * Description: Super fast APCu-Object-Cache and the only APCu based page-cache plugin available.
-* Version: 2.3.79
+* Version: 2.3.81
 * Requires at least: 4.9
-* Tested up to: 7.1
+* Tested up to: 7.2
 * Requires CP: 1.7
 * Requires PHP: 7.4
 * Tested up to PHP: 8.5
@@ -26,7 +26,7 @@ use ATEC\INIT;
 use ATEC\WPC;
 use ATEC\WPCA;
 
-INIT::set_version('wpca', '2.3.79');
+INIT::set_version('wpca', '2.3.81');
 if (INIT::is_real_admin())
 {
 	INIT::register_activation_deactivation_hook(__FILE__, 1, 1, 'wpca');
@@ -98,6 +98,20 @@ if (INIT::is_real_admin())
 						if ($p_cache) \ATEC_WPCA\Tools::delete_page_cache_all();
 					}); 
 				}
+			}
+
+			// The page cache stores one copy per post ID, so it can't serve multiple languages of the same post
+			if ($p_cache)
+			{
+				add_action('activated_plugin', function($plugin)
+				{
+					if (!WPCA::is_multilang_plugin_file((string) $plugin)) return;
+					$settings = INIT::get_settings('wpca');
+					$settings['p_cache'] = 0;
+					INIT::update_settings('wpca', $settings);
+					if (!class_exists('ATEC_WPCA\\Install_PCache')) require __DIR__.'/includes/atec-wpca-install-pcache.php';
+					\ATEC_WPCA\Install_PCache::init(false);
+				});
 			}
 		}
 		

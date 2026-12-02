@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 use ATEC\INIT;
 use ATEC\WPCA;
 
-add_action('plugins_loaded', function() { \ATEC\TRANSLATE::load_pll(__DIR__, 'cache-apcu'); });
+\ATEC\TRANSLATE::load_pll(__DIR__, 'cache-apcu');
 
 if (!WPCA::apcu_enabled())
 {

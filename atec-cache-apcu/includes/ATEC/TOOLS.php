@@ -984,11 +984,11 @@ public static function form_add_fields($una, $action = null, $nav = null, $id = 
 		{ if (!is_null($value)) { echo '<input type="hidden" name="', esc_attr($name), '" value="', esc_attr($value), '">'; } }
 }
 
-public static function submit_button($button= '', $inline=false)
+public static function submit_button($button= '', $inline=false, $disabled=false)
 {
 	$button = $button ?: '#editor-break Save';
 	$dnb = self::dash_and_button($button);
-	echo '<button id="submit" type="submit" name="submit" class="button button-primary ', ($inline ? '' : 'atec-mb-10'), '">'; self::dash_and_button_div($dnb); echo '</button>';
+	echo '<button id="submit" type="submit" name="submit" class="button button-primary ', ($inline ? '' : 'atec-mb-10'), '"', ($disabled ? ' disabled' : ''), '>'; self::dash_and_button_div($dnb); echo '</button>';
 }
 
 public static function safe_redirect($una, $action=null, $nav=null, $args = []): void

@@ -88,7 +88,7 @@ public static function init($una)
 		self::debug_alloptions_integrity_check();
 		TOOLS::clear();
 
-	CPANEL::cpanel_header($una, 'Local WP '.__('Object Cache', 'atec-cache-apcu').' vs. APCu '.__('Object Cache', 'atec-cache-apcu'));
+	CPANEL::cpanel_header($una, __('Local WP Object Cache vs. APCu Object Cache', 'atec-cache-apcu'));
 
 	TOOLS::div('border-g');
 

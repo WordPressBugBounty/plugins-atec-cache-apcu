@@ -37,7 +37,7 @@ use ATEC\WPCA;
 		else $redirect=true;
 
 		$p_cache = INIT::bool($settings['p_cache'] ?? 0);
-		require(__DIR__.'/atec-wpca-install-pcache.php');
+		require_once(__DIR__.'/atec-wpca-install-pcache.php');
 		$result = \ATEC_WPCA\Install_PCache::init($p_cache);
 		if (!empty($result))
 		{
@@ -55,6 +55,7 @@ use ATEC\WPCA;
 	{
 		if (!is_array($input)) return [];
 		CHECK::sanitize_boolean($input, ['o_cache', 'o_admin', 'o_stats', 'p_cache', 'p_admin']);
+		if (WPCA::multilang_plugin() !== '') $input['p_cache'] = 0;
 		unset($input['p_debug']);
 		return $input;
 	});

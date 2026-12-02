@@ -1,10 +1,10 @@
 === atec Cache APCu ===
 Contributors: DocJoJo
 Tags: apcu, object cache, page cache, performance, persistent cache
-Stable tag: 2.3.79
+Stable tag: 2.3.81
 
 Requires at least: 4.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires CP: 1.7
 Requires PHP: 7.4
 Tested up to PHP: 8.5
@@ -61,8 +61,8 @@ If you use WP-CLI to run .php scripts, please set "apc.enable_cli=1" in your php
 - Is the page cache multisite compatibel?
 This plugin isn’t optimized for multisite environments. Since multisite setups require incorporating a blog ID — a feature not supported by this plugin — we recommend using our "mega-cache" plugin instead.
 
-- Is the page cache multi-language compatibel?
-This depends on the translation plugin being used. When translations are performed on the fly, the page or post ID remains unchanged, preventing "atec-cache-apcu" from detecting any differences. Please use our "mega-cache" plugin instead.
+- Is the page cache multi-language compatible?
+No. The page cache stores one copy per post/page ID, not per URL. Multilingual plugins (TranslatePress, WPML, Polylang, Weglot) serve every language of a post under the same ID, so all languages would share one cache entry. When one of these plugins is active, the page cache is switched off automatically. For multilingual sites please use our "mega-cache" plugin, which caches by URL. The object cache is not affected and works normally.
 
 = Does this work with WooCommerce? =
 Partly. Cart, checkout, and account pages are automatically excluded from the page cache.
@@ -113,8 +113,14 @@ Advanced Page Cache is a ‘PRO’-level optimization that activates earlier tha
 
 == Changelog ==
 
+= 2.3.81 [2026.12.01] =
+* Fix kta1kri: No multi lang plugins support
+
+= 2.3.80 [2026.11.26] =
+* Sec Fix kta1kri: oEmbed, trackback and rewrite endpoint views are no longer page-cached
+
 = 2.3.79 [2026.11.21] =
-* Sec Fix k1k
+* Sec Fix kta1kri
 
 = 2.3.78 [2026.09.25] =
 * new 50/50 style

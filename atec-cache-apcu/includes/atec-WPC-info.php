@@ -23,7 +23,7 @@ private static function test_wp_writable()
 	$testKey= 'atec_wp_test_key';
 	wp_cache_set($testKey, 'hello');
 	$success=wp_cache_get($testKey)=== 'hello';
-	TOOLS::badge($success, 'WP '.__('object cache', 'atec-cache-apcu').' '.__('is writeable', 'atec-cache-apcu'), 'Writing to WP '.__('object cache', 'atec-cache-apcu').' failed');
+	TOOLS::badge($success, 'WP '.__('object cache', 'atec-cache-apcu').' '.__('is writeable', 'atec-cache-apcu'), __('Writing to WP object cache failed', 'atec-cache-apcu'));
 	if ($success) wp_cache_delete($testKey);
 }
 

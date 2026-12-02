@@ -11,7 +11,7 @@ private static function test_apcu_writable()
 	$testKey= 'atec_apcu_test_key';
 	apcu_add($testKey, 'hello');
 	$success= apcu_fetch($testKey)=== 'hello';
-	TOOLS::badge($success, 'APCu '.__('is writeable', 'atec-cache-apcu'), 'Writing to cache failed');
+	TOOLS::badge($success, 'APCu '.__('is writeable', 'atec-cache-apcu'), __('Writing to cache failed', 'atec-cache-apcu'));
 	if ($success) apcu_delete($testKey);
 }
 
