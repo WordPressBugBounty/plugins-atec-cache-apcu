@@ -1,7 +1,7 @@
 === atec Cache APCu ===
 Contributors: DocJoJo
 Tags: apcu, object cache, page cache, performance, persistent cache
-Stable tag: 2.3.81
+Stable tag: 2.3.83
 
 Requires at least: 4.9
 Tested up to: 7.2
@@ -112,6 +112,12 @@ Advanced Page Cache is a ‘PRO’-level optimization that activates earlier tha
 6. Cache comparison (APCu, Redis, Memcached)
 
 == Changelog ==
+
+= 2.3.83 [2026.12.08] =
+* Subsite-Admin fix
+
+= 2.3.82 [2026.12.08] =
+* Sec Fix kta1kri: wp-config.php writes restricted to super admins on multisite, memory limit validated, define values safely escaped
 
 = 2.3.81 [2026.12.01] =
 * Fix kta1kri: No multi lang plugins support

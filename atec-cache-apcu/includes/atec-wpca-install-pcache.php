@@ -10,7 +10,8 @@ final class Install_PCache {
 	
 public static function init($p_cache)
 {
-	
+	if (method_exists('ATEC\\CONFIG', 'can_write') && !\ATEC\CONFIG::can_write()) return 'Only a super admin can change the page cache on multisite';
+
 	// Cleanup old version 2.1
 	FS::unlink(WPMU_PLUGIN_DIR.'/@atec-wpca-adv-page-cache-pro.php');
 

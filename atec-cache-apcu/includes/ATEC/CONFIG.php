@@ -10,9 +10,17 @@ final class CONFIG {
 
 private static string $regBase = '[\/_\-\.\w\d]';
 
+/** wp-config.php is shared by the whole network – on multisite only super admins may write it. */
+public static function can_write(): bool
+{
+	static $cached = null;
+	if ($cached === null) $cached = !is_multisite() || is_super_admin() || (defined('WP_CLI') && WP_CLI);
+	return $cached;
+}
+
 public static function backup($content, $plugin)
 {
-	if (empty($content)) return;
+	if (empty($content) || !self::can_write()) return;
 	$backup_path= str_replace('.php', '.atec-'.$plugin.'-bck.php', self::path());
 	FS::put($backup_path, $content);
 }
@@ -228,7 +236,7 @@ public static function adjust($content, $name, $value): string
 	{
 		$defineLine = $isErrorReporting
 			? "define( 'ATEC_WP_DEBUG_REPORTING', " . self::debug_reporting_expr() . " ); // added by atec-Plugins"
-			: "define( '" . $defineName . "', " . (is_bool($value) ? ($value ? 'true' : 'false') : "'{$value}'") . " ); // added by atec-Plugins";
+			: "define( '" . $defineName . "', " . (is_bool($value) ? ($value ? 'true' : 'false') : var_export((string) $value, true)) . " ); // added by atec-Plugins";
 
 		$atecLines[] = $defineLine;
 	}
@@ -411,6 +419,9 @@ public static function reg_prism()
 
 public static function render($littleBlock = false)
 {
+	// wp-config.php holds DB credentials and auth salts of the whole network
+	if (!self::can_write()) { TOOLS::msg(false, 'Only a super admin can view ‘wp-config.php’ on multisite'); return; }
+
 	self::reg_prism();
 	$config = self::get();
 	$wp_config_path = self::path();
@@ -443,6 +454,7 @@ public static function get()
 
 public static function put($content)
 {
+	if (!self::can_write()) return false;
 	$content = preg_replace('/[\n]{3,999}/m', "\n\n", $content);
 	return FS::put(self::path(), $content); 
 }
@@ -454,7 +466,6 @@ public static function init(&$una, &$status, &$memlimit, &$debug_WP_, &$custom_l
 	$memlimit=TOOLS::clean_request('memlimit');
 	
 	$content 							= self::get();
-	$wp_config_path				= self::path();
 
 	if ($content !== '' && self::check_define($content, 'WP_DEBUG') === 1
 		&& preg_match('/error_reporting\s*\([^)]*atec-Plugins/i', $content)
@@ -489,13 +500,26 @@ public static function init(&$una, &$status, &$memlimit, &$debug_WP_, &$custom_l
 
 	if (in_array($una->nav,['Debug', 'Memory', 'Queries', 'Repair', 'Updates', 'Script']) || $una->slug=== 'wpco') // All tabs with WP_ checkbox
 	{
+		$is_write = in_array($una->action, $debug_WP_) || in_array($una->action, $other_WP_) || in_array($una->action,['memlimit', 'default', 'saveLog']);
+		if (($is_write || $una->action== 'delete') && !self::can_write())
+		{
+			$una->action_msg = 'Only a super admin can change ‘wp-config.php’ on multisite';
+			return;
+		}
+
 		if ($una->action== 'delete') { FS::unlink($debug_path); }
 		else
-		if (in_array($una->action, $debug_WP_) || in_array($una->action, $other_WP_) || in_array($una->action,['memlimit', 'default', 'saveLog']))
+		if ($is_write)
 		{
+			if ($una->action== 'memlimit' && $memlimit!== '' && !preg_match('/^\d+[KMG]?$/i', $memlimit))
+			{
+				$una->action_msg = 'Invalid memory limit – use e.g. 256M';
+				$memlimit = $status['WP_MEMORY_LIMIT'];
+				return;
+			}
+
 			$set = TOOLS::clean_request_bool('set');
-			$backup_path= str_replace('.php', '.atec-debug-bck.php', $wp_config_path);
-			FS::put($backup_path, $content);
+			self::backup($content, 'debug');
 			if ($una->action== 'saveLog')
 			{
 				$newLog = TOOLS::clean_request('custom_log');
@@ -529,7 +553,7 @@ public static function init(&$una, &$status, &$memlimit, &$debug_WP_, &$custom_l
 			{
 				if ($memlimit== '') { $memlimit= '40M'; $una->action_msg= 'WP_MEMORY_LIMIT set to default value: 40M'; }
 				$key= 'WP_MEMORY_LIMIT';
-				$subst= $memlimit;
+				$subst= strtoupper($memlimit);
 			}
 			elseif ($una->action!= 'default')
 			{
