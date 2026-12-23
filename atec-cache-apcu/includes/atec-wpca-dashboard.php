@@ -7,6 +7,13 @@ use ATEC\WPCA;
 
 (function() {
 
+	// replace with !INIT::current_user_can('network') after 270130
+	if (is_multisite() && !is_super_admin())
+	{
+		TOOLS::msg(false, 'Only a super admin can use Cache APCu on multisite (network-wide object-cache / page-cache)');
+		return;
+	}
+
 	$una = TOOLS::una(__DIR__, 'Settings');
 	CPANEL::instructions_load(__DIR__, $una);
 	TOOLS::add_nav($una, true, '#archive Cache');

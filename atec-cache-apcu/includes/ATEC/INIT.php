@@ -519,6 +519,7 @@ public static function current_user_can($role): bool
 		$cached = 
 			[	
 				'admin'	=> current_user_can('manage_options'),
+				'network'	=> !is_multisite() || is_super_admin() || self::is_cli(),	// Single-Site or Super Admin (or WP-CLI)
 				'editor'	=> current_user_can('edit_posts') || current_user_can('edit_pages'),
 				'user'	=> current_user_can('edit_user'),
 				'theme'	=> current_user_can('edit_theme_options'),

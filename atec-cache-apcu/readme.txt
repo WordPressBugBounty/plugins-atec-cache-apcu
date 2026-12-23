@@ -1,7 +1,7 @@
 === atec Cache APCu ===
 Contributors: DocJoJo
 Tags: apcu, object cache, page cache, performance, persistent cache
-Stable tag: 2.3.83
+Stable tag: 2.3.85
 
 Requires at least: 4.9
 Tested up to: 7.2
@@ -112,6 +112,12 @@ Advanced Page Cache is a ‘PRO’-level optimization that activates earlier tha
 6. Cache comparison (APCu, Redis, Memcached)
 
 == Changelog ==
+
+= 2.3.85 [2026.12.09] =
+* Add INIT::current_user_can('network'); mark MS gates / CONFIG::can_write for switch after 270130
+
+= 2.3.84 [2026.12.09] =
+* Sec: Cache APCu limited to super admins on multisite (network-wide object-cache / page-cache)
 
 = 2.3.83 [2026.12.08] =
 * Subsite-Admin fix

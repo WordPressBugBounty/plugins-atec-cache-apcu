@@ -14,6 +14,7 @@ private static string $regBase = '[\/_\-\.\w\d]';
 public static function can_write(): bool
 {
 	static $cached = null;
+	// replace with INIT::current_user_can('network') after 270130
 	if ($cached === null) $cached = !is_multisite() || is_super_admin() || (defined('WP_CLI') && WP_CLI);
 	return $cached;
 }
@@ -123,7 +124,7 @@ PHP;
 
 public static function install_mu_reporting(): bool
 {
-	if (!defined('WPMU_PLUGIN_DIR')) return false;
+	if (!defined('WPMU_PLUGIN_DIR') || !self::can_write()) return false;	// mu-plugins are shared by the whole network
 
 	if (defined('ATEC_DEBUG_REPORTING_VERSION')
 		&& ATEC_DEBUG_REPORTING_VERSION === self::mu_reporting_version()) {
@@ -136,6 +137,7 @@ public static function install_mu_reporting(): bool
 
 public static function remove_mu_reporting(): bool
 {
+	if (!self::can_write()) return false;	// mu-plugins are shared by the whole network
 	return FS::unlink(self::mu_reporting_path());
 }
 

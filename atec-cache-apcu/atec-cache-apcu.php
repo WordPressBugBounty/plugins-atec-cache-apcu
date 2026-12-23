@@ -3,7 +3,7 @@
 * Plugin Name:  atec Cache APCu
 * Plugin URI: https://atecplugins.com/
 * Description: Super fast APCu-Object-Cache and the only APCu based page-cache plugin available.
-* Version: 2.3.83
+* Version: 2.3.85
 * Requires at least: 4.9
 * Tested up to: 7.2
 * Requires CP: 1.7
@@ -26,41 +26,52 @@ use ATEC\INIT;
 use ATEC\WPC;
 use ATEC\WPCA;
 
-INIT::set_version('wpca', '2.3.83');
+INIT::set_version('wpca', '2.3.85');
 if (INIT::is_real_admin())
 {
 	INIT::register_activation_deactivation_hook(__FILE__, 1, 1, 'wpca');
-	add_action('admin_menu', fn() => INIT::menu(__DIR__, 'wpca', 'Cache APCu'));
-	
-	add_action('admin_init', function ()
+	add_action('admin_menu', function()		// fires before admin_init
 	{
-		if (!INIT::current_user_can('admin')) return;
-			
-		if (INIT::is_plugins_page()) INIT::add_plugin_settings(__FILE__);
-		INIT::maybe_register_settings(__DIR__, 'wpca', true, '&flushWPCA');
-
-		if (WPCA::apcu_enabled())
+		// replace with !INIT::current_user_can('network') after 270130
+		if (is_multisite() && !is_super_admin()) return;	// installs/configures network-wide object-cache / page-cache
+		INIT::menu(__DIR__, 'wpca', 'Cache APCu');
+	
+		add_action('admin_init', function ()
 		{
-			$o_admin = WPCA::settings('o_cache') && WPCA::settings('o_admin');
-			$p_admin = WPCA::settings('p_cache') && WPCA::settings('p_admin');
+			if (!INIT::current_user_can('admin')) return;
+			
+			if (INIT::is_plugins_page()) INIT::add_plugin_settings(__FILE__);
+			INIT::maybe_register_settings(__DIR__, 'wpca', true, '&flushWPCA');
 
-			if ($o_admin || $p_admin)
+			if (WPCA::apcu_enabled())
 			{
-				add_action('admin_enqueue_scripts', function () { \ATEC\AJAX::generic_inline('wpca'); });
-				add_action('admin_bar_menu', function($wp_admin_bar) use($o_admin, $p_admin)
+				$o_admin = WPCA::settings('o_cache') && WPCA::settings('o_admin');
+				$p_admin = WPCA::settings('p_cache') && WPCA::settings('p_admin');
+
+				if ($o_admin || $p_admin)
 				{
-					if ($o_admin) INIT::admin_bar_button($wp_admin_bar, 'wpca', '🗑️ OC', 'o_cache', 'Flush Oject Cache', 'oc');
-					if ($p_admin) INIT::admin_bar_button($wp_admin_bar, 'wpca', '🗑️ PC', 'p_cache', 'Flush Page Cache', 'pc');
-				}, 999);
-			}
+					add_action('admin_enqueue_scripts', function () { \ATEC\AJAX::generic_inline('wpca'); });
+					add_action('admin_bar_menu', function($wp_admin_bar) use($o_admin, $p_admin)
+					{
+						if ($o_admin) INIT::admin_bar_button($wp_admin_bar, 'wpca', '🗑️ OC', 'o_cache', 'Flush Oject Cache', 'oc');
+						if ($p_admin) INIT::admin_bar_button($wp_admin_bar, 'wpca', '🗑️ PC', 'p_cache', 'Flush Page Cache', 'pc');
+					}, 999);
+				}
 
-			if (WPCA::settings('o_rest'))
-			{
-				add_action('admin_enqueue_scripts', function ($hook) {
-					$rest_url = add_query_arg('rest_route', '/atec-wpca/v1/worker-probe', site_url('/') );
-					wp_localize_script('atec-wpca-workers', 'ATEC_WPCA_WORKERS', [ 'restUrl' => esc_url_raw($rest_url), 'nonce'   => wp_create_nonce('wp_rest'), ]);
-				});
+				if (WPCA::settings('o_rest'))
+				{
+					add_action('admin_enqueue_scripts', function ($hook) {
+						$rest_url = add_query_arg('rest_route', '/atec-wpca/v1/worker-probe', site_url('/') );
+						wp_localize_script('atec-wpca-workers', 'ATEC_WPCA_WORKERS', [ 'restUrl' => esc_url_raw($rest_url), 'nonce'   => wp_create_nonce('wp_rest'), ]);
+					});
+				}
 			}
+		});
+
+		if (defined('ATEC_OC_ACTIVE_APCU') && defined('ATEC_OC_VERSION') && ATEC_OC_VERSION!== '2.0.9')
+		{
+			require(__DIR__.'/includes/atec-wpca-install-ocache.php');
+			\ATEC_WPCA\Install_OCache::init(true);
 		}
 	});
 
@@ -116,12 +127,6 @@ if (INIT::is_real_admin())
 		}
 		
 	})();
-	
-	if (defined('ATEC_OC_ACTIVE_APCU') && defined('ATEC_OC_VERSION') && ATEC_OC_VERSION!== '2.0.9')
-	{
-		require(__DIR__.'/includes/atec-wpca-install-ocache.php');
-		\ATEC_WPCA\Install_OCache::init(true);
-	}
 }
 elseif (INIT::is_interactive())
 {
@@ -136,6 +141,8 @@ elseif (INIT::is_ajax())
 	add_action( 'wp_ajax_atec_wpca_ajax', function () 
 	{
 		if ( ! INIT::current_user_can('admin')) wp_die();
+		// replace with !INIT::current_user_can('network') after 270130
+		if (is_multisite() && !is_super_admin()) wp_die();	// flushes network-wide object/page cache
 		\ATEC\AJAX::nonce_check('wpca');
 		
 		switch (INIT::_POST('cmd'))
